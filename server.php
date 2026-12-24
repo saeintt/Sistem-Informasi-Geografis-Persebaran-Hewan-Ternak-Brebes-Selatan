@@ -1,21 +1,25 @@
 <?php
-
 /**
- * Router untuk PHP built-in server
- * Melayani static files langsung, sisanya ke index.php
+ * PHP Built-in Server Router untuk CodeIgniter 4
  */
 
+// Dapatkan path yang diminta
 $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
-$file = __DIR__ . '/public' . $uri;
 
-// Kalau file static ada (css, js, img, dll) — serve langsung
-if ($uri !== '/' && file_exists($file) && !is_dir($file)) {
-    return false;
+// Path ke folder public
+$publicPath = __DIR__ . '/public';
+$requestedFile = $publicPath . $uri;
+
+// Serve static files langsung (css, js, images, dll)
+if ($uri !== '/' && file_exists($requestedFile) && !is_dir($requestedFile)) {
+    return false; // Biarkan PHP built-in server handle
 }
 
-// Semua request lain → ke CI4 index.php
-$_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/public/index.php';
+// Set environment variables yang dibutuhkan CI4
+$_SERVER['SCRIPT_FILENAME'] = $publicPath . '/index.php';
 $_SERVER['SCRIPT_NAME']     = '/index.php';
+$_SERVER['PHP_SELF']        = '/index.php';
 
-chdir(__DIR__ . '/public');
-require __DIR__ . '/public/index.php';
+// Pindah ke folder public dan jalankan CI4
+chdir($publicPath);
+require $publicPath . '/index.php';
