@@ -14,5 +14,8 @@ if ($uri !== '/' && file_exists($file) && !is_dir($file)) {
 }
 
 // Semua request lain → ke CI4 index.php
+$_SERVER['SCRIPT_FILENAME'] = __DIR__ . '/public/index.php';
+$_SERVER['SCRIPT_NAME']     = '/index.php';
+
 chdir(__DIR__ . '/public');
 require __DIR__ . '/public/index.php';
