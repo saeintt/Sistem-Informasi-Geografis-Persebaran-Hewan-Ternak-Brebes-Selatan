@@ -3,23 +3,23 @@
  * PHP Built-in Server Router untuk CodeIgniter 4
  */
 
-// Dapatkan path yang diminta
-$uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+// Error reporting untuk debug
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+error_reporting(E_ALL);
 
-// Path ke folder public
+$uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 $publicPath = __DIR__ . '/public';
 $requestedFile = $publicPath . $uri;
 
-// Serve static files langsung (css, js, images, dll)
+// Serve static files langsung
 if ($uri !== '/' && file_exists($requestedFile) && !is_dir($requestedFile)) {
-    return false; // Biarkan PHP built-in server handle
+    return false;
 }
 
-// Set environment variables yang dibutuhkan CI4
 $_SERVER['SCRIPT_FILENAME'] = $publicPath . '/index.php';
 $_SERVER['SCRIPT_NAME']     = '/index.php';
 $_SERVER['PHP_SELF']        = '/index.php';
 
-// Pindah ke folder public dan jalankan CI4
 chdir($publicPath);
 require $publicPath . '/index.php';

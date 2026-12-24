@@ -1,5 +1,5 @@
-# Environment
-.env
+# Environment - uncommit kalau ada secret
+# .env
 
 # Writable (kecuali database SQLite dan folder structure)
 writable/logs/*
