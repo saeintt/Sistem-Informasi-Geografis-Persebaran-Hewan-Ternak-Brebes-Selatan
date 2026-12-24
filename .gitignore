@@ -1,0 +1,24 @@
+# Environment
+.env
+
+# Writable (kecuali database SQLite dan folder structure)
+writable/logs/*
+writable/cache/*
+writable/session/*
+writable/debugbar/*
+
+# Jangan ignore database SQLite — dibutuhkan di production
+!writable/database/
+!writable/database/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.kiro/
+
+# Node
+node_modules/
